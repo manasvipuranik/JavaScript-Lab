@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    const Student={
+        name: "Riya",
+        rollno: 101,
+        marks: {Math: 85, Science: 90, English: 78, History: 88, Art: 92 },
+    };
+const {Math: math, Science: science, English: english, History: history, Art: art} = Student.marks;
+const total=math + science + english + history + art;
+const percentage= (total/500)*100;
+
+const report= `Report Card for ${Student.name}  (Roll No: ${Student.rollno})
+------------------------------------------
+Subjects: Math: ${math}, Science: ${science}, English: ${english}, History: ${history}, Art: ${art}
+Total Marks: ${total}
+Percentage: ${percentage}%`;
+console.log(report);
+</script>
+</body>
+</html>

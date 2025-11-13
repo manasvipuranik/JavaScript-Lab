@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Personal Dashboard</title>
+<style>
+body {
+font-family: Verdana, sans-serif; /* easy font for page */
+transition: all 0.4s ease; /* smooth effect when theme or font changes */
+text-align: center; /* center everything */
+padding: 20px; /* space around content */
+}
+.dark { background-color: #121212; color: white; } /* dark mode style fixed */
+.light { background-color: #ffffff; color: black; } /* light mode style fixed */
+#controls button, select {
+margin: 6px; /* space between buttons */
+padding: 8px 14px; /* bigger clickable area */
+border: none; /* remove border */
+border-radius: 5px; /* round corners */
+cursor: pointer; /* pointer on hover */
+}
+</style>
+</head>
+<body>
+<h1 id="welcomeText">Welcome!</h1> <!-- default welcome text -->
+
+<div id="controls">
+<input type="text" id="userName" placeholder="Enter your name"> <!-- input for user name -->
+<button id="saveUser">Save Name</button> <!-- save user name -->
+<button id="themeBtn">Switch Theme</button> <!-- toggle light/dark -->
+<select id="fontChooser"> <!-- choose font size -->
+<option value="small">Small</option>
+<option value="medium">Medium</option>
+<option value="large">Large</option>
+</select>
+<button id="resetBtn">Reset Preferences</button> <!-- clear all saved settings -->
+</div>
+
+<p id="tabCounter"></p> <!-- shows tab refresh count -->
+<h3>Feedback</h3>
+<textarea id="feedback" rows="5" cols="40" placeholder="Your feedback..."></textarea> <!-- textarea for feedback -->
+
+<script>
+
+let themeNow = localStorage.getItem("theme"); // get saved theme, fixed key name
+if (!themeNow) themeNow = "light"; // default theme light
+document.body.classList.add(themeNow); // apply saved/default theme
+
+document.getElementById("themeBtn").onclick = function() {
+let t = document.body.classList.contains("light") ? "dark" : "light"; // toggle theme
+document.body.className = t; // fixed class assignment
+localStorage.setItem("theme", t); // save theme consistently
+};
+
+
+const fSelect = document.getElementById("fontChooser");
+fSelect.onchange = function() {
+let f = fSelect.value;
+document.body.style.fontSize = f; // apply font size
+localStorage.setItem("fontSizePref", f); // save font size with correct key
+};
+let storedFont = localStorage.getItem("fontSizePref"); // get saved font size
+if (storedFont) {
+document.body.style.fontSize = storedFont; // apply saved font size
+fSelect.value = storedFont; // show saved font in dropdown
+}
+
+
+document.getElementById("saveUser").onclick = function() {
+let user = document.getElementById("userName").value;
+if(user.trim() !== "") {
+localStorage.setItem("username", user); // save username correctly
+document.getElementById("welcomeText").innerText = "Welcome, " + user; // display name immediately
+}
+};
+let savedUser = localStorage.getItem("username"); // get saved username
+if(savedUser) document.getElementById("welcomeText").innerText = "Welcome, " + savedUser; // show name on reload
+
+let count = Number(sessionStorage.getItem("visits")) || 0; // fixed string-to-number issue
+count++; // increase counter
+sessionStorage.setItem("visits", count); // save updated counter
+document.getElementById("tabCounter").innerHTML = `This tab has been refreshed ${count} times.`; // show count
+
+// --- Feedback
+const fb = document.getElementById("feedback");
+let savedFb = sessionStorage.getItem("feedbackText"); // get saved feedback
+if(savedFb) fb.value = savedFb; // restore feedback on reload
+fb.addEventListener("keyup", () => {
+sessionStorage.setItem("feedbackText", fb.value); // save feedback while typing, use .value not innerHTML
+});
+
+
+document.getElementById("resetBtn").onclick = function() {
+localStorage.clear(); // clear saved theme, font, username
+sessionStorage.removeItem("feedbackText"); // clear saved feedback
+sessionStorage.removeItem("visits"); // reset counter
+location.reload(); // refresh page
+};
+</script>
+</body>
+</html>

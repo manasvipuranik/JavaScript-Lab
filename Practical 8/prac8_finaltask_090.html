@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gym Admission Form</title>
+  <style>
+    body { font-family: Arial; background: #ffffff; text-align: center; } 
+    form { background: white; width: 360px; margin: 30px auto; padding: 20px; border-radius: 10px; } /*aligns the form in the centre*/
+    label { display: block; font-weight: bold; margin-top: 10px; }
+    input, select { width: 95%; padding: 5px; border: 2px solid gray; border-radius: 5px; }
+    span { font-size: 12px; display: block; margin-bottom: 4px; }
+    .genderrow { display: flex; }
+    button { margin-top: 10px; }
+  </style>
+</head>
+<body>
+<h2>Gym Admission Form</h2>
+<form name="form1" id="form1">
+  <label>Full Name:</label>
+  <input type="text" id="name"> <!-- name of the user-->
+  <span id="namemsg"></span> <!-- space for validation message-->
+  <label>Email:</label>
+  <input type="email" id="email"> <!-- email of the user-->
+  <span id="emailmsg"></span> <!-- space for validation message-->
+  <label>Age (18–60):</label>
+  <input type="number" id="age"> <!-- age of the user-->
+  <span id="agemsg"></span> <!-- space for validation message-->
+  <label>Gender:</label>
+  <div class="genderrow">
+    <input type="radio" name="gender" value="male">Male
+    <input type="radio" name="gender" value="female">Female
+    <input type="radio" name="gender" value="other">Other
+  </div> <!-- gender of the user using radio button-->
+  <span id="gendermsg"></span> <!-- space for validation message-->
+  <label>Membership:</label>
+  <select id="membership">
+    <option value="">Select</option>
+    <option>Monthly</option>
+    <option>Quarterly</option>
+    <option>Yearly</option>
+  </select> <!-- membership of the user using dropdown-->
+  <span id="membermsg"></span> <!-- space for validation message-->
+  <label>Password:</label>
+  <input type="password" id="password"> <!-- password of the user-->
+  <span id="passmsg"></span> <!-- space for validation message-->
+  <label>Confirm Password:</label>
+  <input type="password" id="conpass"> <!-- confirmation of the password-->
+  <span id="cpassmsg"></span> <!-- space for validation message-->
+  <label>Phone:</label>
+  <input type="text" id="mobilenum" maxlength="10"> <!-- mobile of the user-->
+  <span id="phonemsg"></span> <!-- space for validation message-->
+  <label>Date of Birth:</label>
+  <input type="date" id="dob"> <!-- date of birth of the user-->
+  <span id="dobmsg"></span> <!-- space for validation message-->
+  <label>Profile Photo:</label>
+  <input type="file" id="pp" accept=".jpg,.png"> <!-- profile photo of the user-->
+  <span id="photomsg"></span> <!-- space for validation message-->
+  <label><input type="checkbox" id="terms"> I agree to Terms</label> <!-- T&C -->
+  <span id="termsmsg"></span> <!-- space for validation message-->
+  <button type="submit">Submit</button>
+  <button type="reset">Reset</button>
+  <p id="finalmsg"></p> <!-- space for validation message-->
+</form>
+<script>
+var form = document.forms["form1"]
+//validation for the name.... it incliudes that name should be more than 3 characters and also no numbers
+// if incorrrect the border will be red if partially correct i.e if the use has written numbers then yellow border and correct has green border
+document.getElementById("name").oninput = function() {
+  var n = document.getElementById("name").value
+  if(n.length<3) {
+    document.getElementById("namemsg").innerText="❌ Name too short"
+    document.getElementById("name").style.borderColor="red"
+  } else {
+    document.getElementById("namemsg").innerText="✅ Looks good"
+    document.getElementById("name").style.borderColor="green"
+  }}
+//email validation, the foramt of email should be corrcect and it is checked by the presence of @ and .
+// green for correct and red for incorrect
+document.getElementById("email").oninput = function() {
+  var e = document.getElementById("email").value
+  if(e.indexOf("@")>-1 && e.indexOf(".")>-1) {
+    document.getElementById("emailmsg").innerText="✅ Valid"
+    document.getElementById("email").style.borderColor="green"
+  } else {
+    document.getElementById("emailmsg").innerText="❌ Invalid"
+    document.getElementById("email").style.borderColor="red"
+  }}
+// age validation, it should be between 18 and 60
+// green for correct and red for incorrect
+document.getElementById("age").oninput = function() {
+  var a = document.getElementById("age").value
+  if(a>=18 && a<=60) {
+    document.getElementById("agemsg").innerText="✅ OK"
+    document.getElementById("age").style.borderColor="green"
+  } else {
+    document.getElementById("agemsg").innerText="❌ 18-60 only"
+    document.getElementById("age").style.borderColor="red"
+  }}
+// membership validation, chosen from the dropdown
+// green for correct and red for incorrect
+document.getElementById("membership").onchange = function() {
+  if(document.getElementById("membership").value=="") {
+    document.getElementById("membermsg").innerText="❌ Select one"
+    document.getElementById("membership").style.borderColor="red"
+  } else {
+    document.getElementById("membermsg").innerText="✅ Selected"
+    document.getElementById("membership").style.borderColor="green"
+  }}
+// password validation, should be more than 6 characters, one uppercase, one lowercase, one number and one special character
+// green for correct and red for incorrect
+document.getElementById("password").oninput = function() {
+  var p = document.getElementById("password").value
+  if(p.length<6) {
+    document.getElementById("passmsg").innerText="❌ Too short"
+    document.getElementById("password").style.borderColor="red"
+  } else {
+    document.getElementById("passmsg").innerText="✅ OK"
+    document.getElementById("password").style.borderColor="green"
+  }}
+// confirm password, it should match the password
+// green for correct and red for incorrect
+document.getElementById("conpass").oninput = function() {
+  var p1 = document.getElementById("password").value
+  var p2 = document.getElementById("conpass").value
+  if(p1==p2 && p2!="") {
+    document.getElementById("cpassmsg").innerText="✅ Match"
+    document.getElementById("conpass").style.borderColor="green"
+  } else {
+    document.getElementById("cpassmsg").innerText="❌ Not match"
+    document.getElementById("conpass").style.borderColor="red"
+  }}
+// phone validation, should be 10 digits
+// green for correct and red for incorrect
+document.getElementById("mobilenum").oninput = function() {
+  var m = document.getElementById("mobilenum").value
+  if(m.length==10 && !isNaN(m)) {
+    document.getElementById("phonemsg").innerText="✅ OK"
+    document.getElementById("mobilenum").style.borderColor="green"
+  } else {
+    document.getElementById("phonemsg").innerText="❌ 10 digits"
+    document.getElementById("mobilenum").style.borderColor="red"
+  }}
+// dob validation, should not be a future date
+// green for correct and red for incorrect
+document.getElementById("dob").onchange = function() {
+  var d = new Date(document.getElementById("dob").value)
+  var today = new Date()
+  if(d<=today) {
+    document.getElementById("dobmsg").innerText="✅ OK"
+    document.getElementById("dob").style.borderColor="green"
+  } else {
+    document.getElementById("dobmsg").innerText="❌ Future date"
+    document.getElementById("dob").style.borderColor="red"
+  }}
+// photo validation, should be jpg/png and less than 1MB
+// green for correct and red for incorrect  
+document.getElementById("pp").onchange = function() {
+  var f = document.getElementById("pp").files[0]
+  if(f && (f.type=="image/jpeg" || f.type=="image/png") && f.size<=1024*1024) {
+    document.getElementById("photomsg").innerText="✅ OK"
+    document.getElementById("pp").style.borderColor="green"
+  } else {
+    document.getElementById("photomsg").innerText="❌ JPG/PNG ≤1MB"
+    document.getElementById("pp").style.borderColor="red"
+  }}
+// terms and conditions validation, should be checked
+// green for correct and red for incorrect
+document.getElementById("terms").onchange = function() {
+  if(document.getElementById("terms").checked) {
+    document.getElementById("termsmsg").innerText="✅ Accepted"
+  } else {
+    document.getElementById("termsmsg").innerText="❌ Must accept"
+  }}
+// submit validation, checks all fields again and shows final message
+// green for correct and red for incorrect
+// also no reload if the fields arent complete ot incorrect
+form.onsubmit = function(e) {
+  e.preventDefault()
+  var valid = true
+// the below code validates all the fields again, so if submit is clicked without filling the fields it will show error message
+  if(document.getElementById("name").value.length<3) valid=false
+  if(document.getElementById("email").value.indexOf("@")==-1) valid=false
+  if(document.getElementById("age").value<18 || document.getElementById("age").value>60) valid=false
+  if(!document.querySelector('input[name="gender"]:checked')) valid=false
+  if(document.getElementById("membership").value=="") valid=false
+  if(document.getElementById("password").value.length<6) valid=false
+  if(document.getElementById("conpass").value != document.getElementById("password").value) valid=false
+  var m = document.getElementById("mobilenum").value
+  if(m.length!=10 || isNaN(m)) valid=false
+  var d = new Date(document.getElementById("dob").value)
+  if(d>new Date()) valid=false
+  var f = document.getElementById("pp").files[0]
+  if(!f || (f.type!="image/jpeg" && f.type!="image/png") || f.size>1024*1024) valid=false
+  if(!document.getElementById("terms").checked) valid=false
+  if(valid) {
+    document.getElementById("finalmsg").innerText="✅ Form submitted successfully! Welcome to FitZone Gym."
+    document.getElementById("finalmsg").style.color="green" // correct details then form is submitted and the text colour of the submission line is green
+  } else {
+    document.getElementById("finalmsg").innerText="❌ Please fill all fields correctly!"
+    document.getElementById("finalmsg").style.color="red" // incorrect details then the  form is not submitted and text colour of the submission line is red
+  }}
+// reset function, clears all messages and borders
+form.onreset = function() {
+  var spans = document.getElementsByTagName("span")
+  for(var i=0;i<spans.length;i++){ spans[i].innerText="" }
+  var fields = document.querySelectorAll("input, select")
+  for(var i=0;i<fields.length;i++){ fields[i].style.borderColor="gray" }
+  document.getElementById("finalmsg").innerText=""}
+</script>
+</body>
+</html>

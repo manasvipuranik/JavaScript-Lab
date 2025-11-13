@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        
+const Final = str => str.charAt(0).toUpperCase() + str.slice(1);
+
+        const c1=["red","green"]
+        const c2=["blue","yellow"]
+
+        const palette=[...c1, ...c2]
+        const [first, ...rest] = palette;
+        const [last] = rest.splice(-1);
+        const message = `Main colors: ${Final(first)} and ${Final(last)}. 
+        Others in the palette: ${rest.map(Final).join(", ")}.`;
+    
+        console.log(message);
+
+    </script>
+</body>
+</html>
+
+
